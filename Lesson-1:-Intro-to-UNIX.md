@@ -258,25 +258,23 @@ $ pwd
 
 It turns out that `cd` without an argument will return you to your home directory, which is great if you’ve gotten lost in your own filesystem.
 
-Last time, we used three commands, but we can actually string together the list of directories to move to `shell-lesson-data/data` in one step:
+Last time, we used three commands, but we can actually string together the list of directories to move to `/code/4cscc-ln` in one step:
 
 ```
-
+$ 
 ```
 
 Check that we’ve moved to the right place by running `pwd` and `ls -F`:
 
-
-```bash
-
+```
+$ pwd
 ```
 
-
-```bash
-
+```
+$ ls -F
 ```
 
-Another shortcut is the `-` (dash) character. `cd` will translate `-` into "the previous directory I was in", which is faster than having to remember, then type, the full path. This is a very efficient way of moving back and forth between directories. The difference between `cd ..` (two periods) and `cd -` is that the former brings you up, while the latter brings you back. You can think of it as the Last Channel button on a TV remote.
+QUESTION: What files or directories do you see?
 
 **PRACTICE:** Starting from `/Users/amanda/data/`, which of the following commands could Amanda use to navigate to her home directory, which is `/Users/amanda`?
 
