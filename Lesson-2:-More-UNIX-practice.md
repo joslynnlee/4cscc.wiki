@@ -1,50 +1,31 @@
-### Make a new directory
+## Getting started
 
-Open up one of the programs on your computer: GitBash (Windows) or Terminal (Mac).
+Open up the Terminal program.
 
-Check your current directory with print working directory command: `pwd`:
+Let's change directory into the Desktop. What do we need to type?
 
-
-```bash
-pwd
+```
+$ cd Desktop
 ```
 
-If you are in your M:Drive, you can stay in this directory. From the Canvas website, Computational Exercise 1 page, there was a file download called "shell-lesson-data.zip". You will need to download that into your M:Drive and unzip it.
-
-On a Windows PC: Unzipping this file can be done by right-clicking on the `shell-lesson-data.zip` file name and choosing 'Extract all'. A window will pop-up to request the location to extract files. You will need to erase the text `shell-lesson-data` from the line to only read `M:/`. If you leave in `shell-lesson-data`, you will have a folder within a folder. 
-
-On a Mac: You can double-click the file and it will unzip in the current directory.
-
-If you get stuck here or need help, please let me know.
-
-Type in `ls` to see if your new directory `shell-lesson data` is now available.
-
-
-```bash
-ls
-```
-
-If you see `shell-lesson-data` you can proceed forward. If you do not see it, let's try to think about where you unzipped the file. Working in the M:Drive is a good place for us at the moment to keep these files/folders.
+## Make a new directory
 
 Let's create a new directory.
 
-
-```bash
-mkdir thesis
+```
+$ mkdir PM
 ```
 
-As you might guess from its name, `mkdir` means “make directory”. Since thesis is a relative path (i.e., doesn’t have a leading slash), the new directory is created in the current working directory, type `ls -F`:
+As you might guess from its name, `mkdir` means “make directory”. Let's see if you were able to make the new directory.
 
-
-```bash
-ls -F
+```
+$ ls -F
 ```
 
-Make a new directory called `thesis-2` using `mkdir` but with the flag `-v`. What happens?
+Make a new directory called `PM-2` using `mkdir` but with the flag `-v`. What happens?
 
-
-```bash
-
+```
+$ mkdir -v PM-2
 ```
 
 ### Good names for files and directories
@@ -65,20 +46,18 @@ Complicated names of files and directories can make your life painful when worki
 >
 > Many other characters have special meanings on the command line. We will learn about some of these during this lesson. There are special characters that can cause your command to not work as expected and can even result in data loss.
 >
->If you need to refer to names of files or directories that have whitespace or another non-alphanumeric character, you should surround the name in quotes ("").
+> If you need to refer to names of files or directories that have whitespace or another non-alphanumeric character, you should surround the name in quotes ("").
 
-Move into the `thesis` directory using `cd`:
+Move into the `PM` directory using `cd`:
 
-
-```bash
-cd thesis
+```
+$ cd PM
 ```
 
 Now, let's use an editor called `nano`.
 
-
-```bash
-nano draft.txt
+```
+$ nano
 ```
 
 When we say, ‘`nano` is a text editor’ we really do mean ‘text’: it can only work with plain character data, not tables, images, or any other human-friendly media. We use it in examples because it is one of the least complex text editors. However, because of this trait, it may not be powerful enough or flexible enough for the work you need to do after this workshop. On Unix systems (such as Linux and macOS), many programmers use Emacs or Vim (both of which require more time to learn), or a graphical editor such as `Gedit`. On Windows, you may wish to use `Notepad++`. Windows also has a built-in editor called `notepad` that can be run from the command line in the same way as `nano` for the purposes of this lesson.
@@ -87,20 +66,18 @@ No matter what editor you use, you will need to know where it searches for and s
 
 You will not be able to use the mouse, only the keyboard. The control button is indicated by `^` in `nano`.
 
-To exit `nano`, type `Control-X`.
+To exit `nano`, type `Control-X`. Click "Y" to save the file as "draft.txt"
 
 `nano` doesn’t leave any output on the screen after it exits, but ls now shows that we have created a file called `draft.txt`:
 
-
-```bash
-ls
+```
+$ ls
 ```
 
 `draft.txt` isn’t a particularly informative name, so let’s change the file’s name using `mv`, which is short for “move”. To understand how the `mv` command works, type `mv man` to learn how to use the command.
 
-
-```bash
-mv man
+```
+$ mv man
 ```
 
 The usage of `mv` is:
@@ -113,16 +90,14 @@ The usage of `mv` is:
 
 Type: 
 
-
-```bash
-mv -v draft.txt quotes.txt
+```
+$ mv -v draft.txt quotes.txt
 ```
 
 The first argument tells mv what we’re “moving”, while the second is where it’s to go. In this case, we’re moving `thesis/draft.txt` to `thesis/quotes.txt`, which has the same effect as renaming the file. Sure enough, `ls` shows us that thesis now contains one file called `quotes.txt`:
 
-
-```bash
-ls
+```
+$ ls
 ```
 
 Sure enough, `ls` shows us one file called `quotes.txt`.
@@ -132,22 +107,22 @@ Let’s move `quotes.txt` into the directory above `shell-lesson-data`. We use `
 Type:
 
 
-```bash
-mv quotes.txt .
+```
+$ mv quotes.txt .
 ```
 
 Type `ls` to view the what is in your current directory.
 
 
-```bash
-ls
+```
+$ ls
 ```
 
 The `quotes.txt` file should not be in there. To see if its is in the directory above, type in the change directory command:
 
 
-```bash
-cd ..
+```
+$ cd ..
 ```
 
 **PRACTICE:** After running the following commands, Jamie realizes that she put the files `sucrose.dat` and `maltose.dat` into the wrong directory:
@@ -185,29 +160,29 @@ $ mv ___/sucrose.dat  ___/maltose.dat ___
 The `cp` command works very much like `mv`, except it copies a file instead of moving it. We can check that it did the right thing using ls with two paths as arguments — like most Unix commands, ls can be given multiple paths at once:
 
 
-```bash
-cp quotes.txt thesis/quotations.txt
+```
+$ cp quotes.txt /quotations.txt
 ```
 
 Check if your `thesis` directory contains the `quotations.txt`
 
 
-```bash
-ls thesis/quotations.txt
+```
+$ ls thesis/quotations.txt
 ```
 
 We can also copy a directory and all its contents by using the recursive option -r, e.g. to back up a directory:
 
 
-```bash
-cp -r thesis thesis_backup
+```
+$ cp -r thesis thesis_backup
 ```
 
 We can check the result by listing the contents of both the `thesis` and `thesis_backup` directory:
 
 
-```bash
-ls thesis thesis_backup
+```
+$ ls thesis thesis_backup
 ```
 
 Take a photo of your GitBash shell to show you've made directories.
@@ -220,14 +195,14 @@ Type in `ls`:
 
 
 ```bash
-ls
+$ ls
 ```
 
 If you see the `thesis` directory, we can remove the file using the `rm` command.
 
 
 ```bash
-rm thesis
+$ rm thesis
 ```
 
 This happens because `rm` by default only works on files, not directories.
@@ -235,15 +210,15 @@ This happens because `rm` by default only works on files, not directories.
 To really get rid of the directory `thesis` we must also delete the file `draft.txt`. We can do this with the recursive option `-r` for `rm`:
 
 
-```bash
-rm -r thesis
+```
+$ rm -r thesis
 ```
 
 Check if the directory is removed from the current directory by using `ls`:
 
 
 ```bash
-ls
+$ ls
 ```
 
 > Note: Removing the files in a directory recursively can be a very dangerous operation.
